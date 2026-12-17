@@ -1,11 +1,11 @@
 # vim: set autoindent smartindent ts=4 sw=4 sts=4 noet filetype=sh:
 
-# define_llm_alias <name> <binary> <guard-dir> <exempt-dir>...
-# <name>: binary/alias to shadow; <binary>: executable added to PATH when <guard-dir> exists;
-# remaining arguments: directories exempted from the jai jail (created if missing).
-# <NAME>_ARGS (e.g. KILO_ARGS) may hold extra jai arguments evaluated at alias invocation.
+# define_llm_alias <name> <binary> <guard-dir> [<exempt-dir>...]
+# <binary> is added to PATH iff <guard-dir> exists; <exempt-dir>s are created if missing.
+# <NAME>_ARGS: extra jai args; UPGRADE_CMD: pre-jail subcommand (default: upgrade).
 function define_llm_alias
 {
+	local _UPGRADE_CMD="${UPGRADE_CMD:-upgrade}"
 	local NAME="$1"
 	local BIN="$2"
 	local GUARD_DIR="$3"
@@ -48,7 +48,7 @@ function define_llm_alias
 			fi
 			declare -ga "$ARGS_VAR"
 			local EXTRA_ARGS="\"\${${ARGS_VAR}[@]}\""
-			alias "$NAME=printf '\\033[1;97;40mINFO\\033[0m\\033[92;40m: $NAME is running the agent jailed!\\033[0m\\n'; command $NAME upgrade; jai$JAI_ARGS $EXTRA_ARGS $NAME"
+			alias "$NAME=printf '\\033[1;97;40mINFO\\033[0m\\033[92;40m: $NAME is running the agent jailed!\\033[0m\\n'; command $NAME $_UPGRADE_CMD; jai$JAI_ARGS $EXTRA_ARGS $NAME"
 		else
 			alias "$NAME=printf '\\033[31;43mWARNING: $NAME is running unjailed!\\033[0m\\n'; command $NAME"
 		fi
