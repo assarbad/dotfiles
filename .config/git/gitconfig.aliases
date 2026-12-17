@@ -41,6 +41,7 @@
 	reattach = !bash ~/.config/git/git-reattach-shellfunc.sh "$@"
 	reattachsm = !git submodule foreach --recursive "bash ~/.config/git/git-reattach-shellfunc.sh" "$@"
 	recommit = !env TZ=UTC GIT_COMMITTER_DATE=\"$(date --utc -Iseconds)\" git commit --amend --no-edit --date \"$(date --utc -Iseconds)\"
+	Recommit = !env TZ=UTC GIT_COMMITTER_DATE=\"$(date --utc -Iseconds)\" git commit --amend --no-edit --reset-author --date \"$(date --utc -Iseconds)\"
 	rename = mv
 	rv = remote -v
 	search = log --cherry-mark -p -S
@@ -57,7 +58,10 @@
 	smurr = !git smur --remote
 	spush = push --signed
 	squash = !echo 'Did you mean rebase?'
-	srebase = rebase --exec 'git recommit -S'
+	srebase = rebase --exec 'git commit --amend --no-edit -S'
+	sRebase = rebase --exec 'git commit --amend --no-edit --reset-author -S'
+	strebase = rebase --exec 'git recommit -S'
+	stRebase = rebase --exec 'git Recommit -S'
 	s = status -uno
 	st = !git status
 	stat = !git status
