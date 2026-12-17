@@ -48,7 +48,7 @@ function define_llm_alias
 			fi
 			declare -ga "$ARGS_VAR"
 			local EXTRA_ARGS="\"\${${ARGS_VAR}[@]}\""
-			alias "$NAME=command $NAME upgrade; jai$JAI_ARGS $EXTRA_ARGS $NAME"
+			alias "$NAME=printf '\\033[1;97;40mINFO\\033[0m\\033[92;40m: $NAME is running the agent jailed!\\033[0m\\n'; command $NAME upgrade; jai$JAI_ARGS $EXTRA_ARGS $NAME"
 		else
 			alias "$NAME=printf '\\033[31;43mWARNING: $NAME is running unjailed!\\033[0m\\n'; command $NAME"
 		fi
